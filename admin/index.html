@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#241C18" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Nigeria Hijri</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    #gate { max-width: 360px; margin: 3rem auto; }
+    #panel { display: none; }
+    #panel.open { display: block; }
+  </style>
+</head>
+<body>
+  <div id="gate" class="app">
+    <section class="card">
+      <h1 style="margin:0 0 0.5rem;font-size:1.2rem">Admin access</h1>
+      <p class="muted small" style="margin:0 0 1rem">Private page. Enter your password.</p>
+      <div class="form-group">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" placeholder="Your admin password" />
+      </div>
+      <button type="button" id="btn-enter" class="btn primary">Enter</button>
+      <p id="gate-err" class="msg err hidden" style="margin-top:0.75rem"></p>
+    </section>
+  </div>
+
+  <div id="panel" class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>Admin</h1>
+          <p class="tagline">Paste official announcement</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../">← Home</a>
+        <a class="nav-link" href="https://x.com/moonsightingng" target="_blank" rel="noopener">@moonsightingng</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2 class="section-title">How to update</h2>
+        <p class="muted small" style="margin:0.4rem 0 0">
+          1. Open <a href="https://x.com/moonsightingng" target="_blank" rel="noopener" style="color:var(--warm-accent)">@moonsightingng</a><br />
+          2. Copy the full text of the official declaration<br />
+          3. Paste it below. Optionally paste the post URL.<br />
+          4. Save. Home page will use the new month start.
+        </p>
+      </section>
+
+      <div id="msg" class="msg hidden"></div>
+
+      <section class="card">
+        <form id="paste-form">
+          <div class="form-group">
+            <label for="text">Official post text (required)</label>
+            <textarea id="text" placeholder="Paste the full announcement text here…" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="url">Post URL (optional)</label>
+            <input id="url" type="url" placeholder="https://x.com/moonsightingng/status/…" />
+          </div>
+          <button type="submit" class="btn primary">Parse &amp; save</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Preview / parsed result</h2>
+        <pre id="preview" class="muted small" style="white-space:pre-wrap;margin:0.5rem 0 0">Nothing parsed yet.</pre>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Saved anchors</h2>
+        <ul id="anchor-list" class="anchor-list"></ul>
+        <button type="button" id="btn-reset" class="btn ghost" style="margin-top:0.75rem">
+          Reset to seeded Rajab 1448 only
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/engine.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    // CHANGE THIS to a password only you know
+    const ADMIN_PASSWORD = "Ramanhijriwebsitepassword";
+
+    const gate = document.getElementById("gate");
+    const panel = document.getElementById("panel");
+    const pw = document.getElementById("pw");
+    const btn = document.getElementById("btn-enter");
+    const err = document.getElementById("gate-err");
+
+    function unlock() {
+      if (pw.value === ADMIN_PASSWORD) {
+        sessionStorage.setItem("nh_admin_ok", "1");
+        gate.style.display = "none";
+        panel.classList.add("open");
+      } else {
+        err.textContent = "Wrong password.";
+        err.classList.remove("hidden");
+      }
+    }
+
+    if (sessionStorage.getItem("nh_admin_ok") === "1") {
+      gate.style.display = "none";
+      panel.classList.add("open");
+    }
+
+    btn.addEventListener("click", unlock);
+    pw.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") unlock();
+    });
+  </script>
+</body>
+</html>
